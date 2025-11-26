@@ -1,0 +1,16 @@
+/vendor/
+/node_modules/
+.phpunit.result.cache
+.phpunit.cache/
+.php-cs-fixer.cache
+.phpstan.cache/
+phpstan.neon
+phpunit.xml
+composer.lock
+.env
+.DS_Store
+*.log
+coverage/
+.idea/
+.vscode/
+test-api.php
