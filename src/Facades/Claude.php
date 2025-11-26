@@ -26,7 +26,7 @@ use Illuminate\Support\Facades\Facade;
  * @method static int getMaxRetries() Get the maximum number of retries
  * @method static array getCustomHeaders() Get custom headers
  *
- * @see \ClaudePhp\ClaudePhp
+ * @see ClaudePhp
  */
 class Claude extends Facade
 {

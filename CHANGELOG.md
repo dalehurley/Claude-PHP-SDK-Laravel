@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2025-11-26
+
+### Changed
+
+- Updated `claude-php/claude-php-sdk` dependency to `^0.5.1|^1.0`
+- Improved PHP-CS-Fixer configuration with comprehensive rules
+- Enhanced PHPStan configuration to include tests directory with proper ignore patterns
+
+### Fixed
+
+- Fixed integration test `test_can_list_models()` to use array access instead of object access
+- Fixed composer scripts to use proper config file references
+
 ## [1.0.0] - 2025-11-26
 
 ### Added

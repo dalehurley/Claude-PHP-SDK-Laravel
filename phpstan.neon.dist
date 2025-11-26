@@ -2,4 +2,10 @@ parameters:
     level: 8
     paths:
         - src
+        - tests
     tmpDir: .phpstan.cache
+    ignoreErrors:
+        # Testbench's $this->app can be null according to PHPStan but is always set in tests
+        - '#Cannot call method .+\(\) on Illuminate\\Foundation\\Application\|null\.#'
+        - '#Offset .+ does not exist on Illuminate\\Foundation\\Application\|null\.#'
+        - '#Cannot call method provides\(\) on Illuminate\\Support\\ServiceProvider\|null\.#'

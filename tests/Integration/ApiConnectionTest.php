@@ -68,6 +68,8 @@ class ApiConnectionTest extends TestCase
     {
         $models = Claude::models()->list();
 
-        $this->assertNotEmpty($models->data);
+        $this->assertIsArray($models);
+        $this->assertArrayHasKey('data', $models);
+        $this->assertNotEmpty($models['data']);
     }
 }
