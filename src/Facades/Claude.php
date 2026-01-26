@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Facade;
  * @method static string getBaseUrl() Get the base URL
  * @method static float getTimeout() Get the request timeout
  * @method static int getMaxRetries() Get the maximum number of retries
- * @method static array getCustomHeaders() Get custom headers
+ * @method static array<string, string> getCustomHeaders() Get custom headers
  *
  * @see ClaudePhp
  */
