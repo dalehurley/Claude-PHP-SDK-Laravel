@@ -7,5 +7,7 @@ parameters:
     ignoreErrors:
         # Testbench's $this->app can be null according to PHPStan but is always set in tests
         - '#Cannot call method .+\(\) on Illuminate\\Foundation\\Application\|null\.#'
-        - '#Offset .+ does not exist on Illuminate\\Foundation\\Application\|null\.#'
+        - 
+            message: '#Offset .+ might not exist on Illuminate\\Foundation\\Application\|null\.#'
+            path: tests/*
         - '#Cannot call method provides\(\) on Illuminate\\Support\\ServiceProvider\|null\.#'
