@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-02-18
+
+### Changed
+
+- Updated `claude-php/claude-php-sdk` dependency to `^0.5.1|^0.6.0|^1.0` for v0.6.0 compatibility
+
+### New SDK Features Available (via `claude-php/claude-php-sdk` v0.6.0)
+
+- **Adaptive thinking** — `thinking: ['type' => 'adaptive']` on `claude-opus-4-6`; model decides whether and how much to think
+- **Speed / fast-mode** — `speed: 'fast'` on `Claude::beta()->messages()->create()` for high-throughput inference
+- **`output_config`** — structured output configuration in GA Messages
+- **Typed model constants** — `ModelParam::MODEL_CLAUDE_OPUS_4_6`, `MODEL_CLAUDE_SONNET_4_6`, and a complete set of typed constants via `ClaudePhp\Types\ModelParam`
+- **Code execution tool** — `code_execution_20250825` (GA), `code_execution_20260120` (Beta REPL)
+- **Memory tool** — `memory_20250818` with view/create/str_replace/insert/delete/rename commands
+- **Web fetch tool** — `web_fetch_20250910` (GA) and `web_fetch_20260209` (Beta)
+- **Beta web search v2** — `web_search_20260209` with `allowed_callers` support
+
+### Fixed
+
+- Replaced `@group` PHPDoc annotation in integration tests with `#[Group]` PHP attribute (PHPUnit 12 compatibility)
+- Corrected `ClaudePhp\Responses\Message` import in integration tests to `ClaudePhp\Types\Message` (GA messages API return type)
+
 ## [1.0.1] - 2025-11-26
 
 ### Changed
