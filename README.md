@@ -51,7 +51,7 @@ ANTHROPIC_API_KEY=your-api-key-here
 
 ## 📚 More Examples & Tutorials
 
-This Laravel package wraps the [Claude PHP SDK](https://github.com/claude-php/Claude-PHP-SDK). The main SDK contains **80+ examples** and **15 comprehensive tutorials** covering advanced topics like:
+This Laravel package wraps the [Claude PHP SDK](https://github.com/claude-php/Claude-PHP-SDK) (v0.6.0+). The main SDK contains **85+ examples** and **17 comprehensive tutorials** covering advanced topics like:
 
 - 🤖 **Agentic Patterns**: ReAct, Chain-of-Thought, Tree-of-Thoughts, Plan-and-Execute
 - 🔧 **Tool Use**: Function calling, Computer Use, Bash tools, MCP integration
@@ -92,6 +92,50 @@ public function __construct(private ClaudePhp $claude) {}
 ```
 
 👉 **[Browse Examples](https://github.com/claude-php/Claude-PHP-SDK/tree/main/examples)** | **[Read Tutorials](https://github.com/claude-php/Claude-PHP-SDK/tree/main/tutorials)**
+
+---
+
+## What's New in SDK v0.6.0
+
+The underlying `claude-php/claude-php-sdk` was updated to v0.6.0, adding full parity with the Python SDK v0.80.0. All new features are available through the `Claude` facade immediately.
+
+```php
+use ClaudePhp\Types\ModelParam;
+
+// Adaptive thinking — claude-opus-4-6 decides whether to think
+Claude::messages()->create([
+    'model'    => ModelParam::MODEL_CLAUDE_OPUS_4_6,
+    'thinking' => ['type' => 'adaptive'],
+    'messages' => [['role' => 'user', 'content' => 'Design a caching strategy.']],
+]);
+
+// Fast-mode inference via beta messages
+Claude::beta()->messages()->create([
+    'model'   => ModelParam::MODEL_CLAUDE_OPUS_4_6,
+    'speed'   => 'fast',
+    'messages' => [['role' => 'user', 'content' => 'Classify: spam or not spam?']],
+]);
+
+// Code execution, memory, and web fetch server-side tools
+Claude::messages()->create([
+    'model'   => ModelParam::MODEL_CLAUDE_SONNET_4_5,
+    'tools'   => [['name' => 'code_execution', 'type' => 'code_execution_20250825']],
+    'messages' => [['role' => 'user', 'content' => 'Compute the 100th prime.']],
+]);
+```
+
+Use `ModelParam` constants for IDE autocomplete and typo-safe model IDs:
+
+```php
+use ClaudePhp\Types\ModelParam;
+
+ModelParam::MODEL_CLAUDE_OPUS_4_6    // claude-opus-4-6  (Feb 2026)
+ModelParam::MODEL_CLAUDE_SONNET_4_6  // claude-sonnet-4-6
+ModelParam::MODEL_CLAUDE_SONNET_4_5  // claude-sonnet-4-5-20250929
+ModelParam::MODEL_CLAUDE_HAIKU_4_5   // claude-haiku-4-5-20251001
+```
+
+See the [SDK CHANGELOG](https://github.com/claude-php/Claude-PHP-SDK/blob/main/CHANGELOG.md) for the full v0.6.0 feature list.
 
 ---
 

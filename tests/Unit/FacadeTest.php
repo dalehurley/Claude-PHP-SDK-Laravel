@@ -7,6 +7,7 @@ namespace ClaudePhp\Laravel\Tests\Unit;
 use ClaudePhp\ClaudePhp;
 use ClaudePhp\Laravel\Facades\Claude;
 use ClaudePhp\Laravel\Tests\TestCase;
+use ClaudePhp\Resources\Beta\Beta;
 use ClaudePhp\Resources\Messages\Messages;
 use ClaudePhp\Resources\Models;
 
@@ -49,5 +50,12 @@ class FacadeTest extends TestCase
     public function test_facade_returns_max_retries(): void
     {
         $this->assertSame(2, Claude::getMaxRetries());
+    }
+
+    public function test_facade_can_access_beta_resource(): void
+    {
+        $beta = Claude::beta();
+
+        $this->assertInstanceOf(Beta::class, $beta);
     }
 }
