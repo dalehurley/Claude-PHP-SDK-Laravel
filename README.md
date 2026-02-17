@@ -2,11 +2,14 @@
 
 [![Latest Version](https://img.shields.io/packagist/v/claude-php/claude-php-sdk-laravel.svg?style=flat-square)](https://packagist.org/packages/claude-php/claude-php-sdk-laravel)
 [![Total Downloads](https://img.shields.io/packagist/dt/claude-php/claude-php-sdk-laravel.svg?style=flat-square)](https://packagist.org/packages/claude-php/claude-php-sdk-laravel)
+[![GitHub Stars](https://img.shields.io/github/stars/claude-php/Claude-PHP-SDK-Laravel?style=flat-square)](https://github.com/claude-php/Claude-PHP-SDK-Laravel/stargazers)
 [![License](https://img.shields.io/packagist/l/claude-php/claude-php-sdk-laravel.svg?style=flat-square)](LICENSE)
 [![PHP Version](https://img.shields.io/packagist/php-v/claude-php/claude-php-sdk-laravel.svg?style=flat-square)](https://packagist.org/packages/claude-php/claude-php-sdk-laravel)
 [![Laravel Version](https://img.shields.io/badge/Laravel-11.x%20%7C%2012.x-red.svg?style=flat-square)](https://laravel.com)
 
-The official Laravel integration for the [Claude PHP SDK](https://github.com/claude-php/Claude-PHP-SDK), providing seamless access to Anthropic's Claude API in your Laravel applications.
+The unofficial Laravel integration for the [Claude PHP SDK](https://github.com/claude-php/Claude-PHP-SDK), providing seamless access to Anthropic's Claude API in your Laravel applications.
+
+If this saves you time, a star on GitHub helps other Laravel developers find it.
 
 ## Requirements
 
